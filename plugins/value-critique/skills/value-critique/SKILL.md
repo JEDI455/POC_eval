@@ -35,9 +35,36 @@ what this skill exists to surface, not paper over.
 - **Flag your own blind spots.** You don't know the client's industry either. Where
   you're inferring domain context (compliance regime, buying process, competitive
   landscape), say so explicitly rather than asserting it as fact.
-- **Distinguish "demo trick" from "real capability."** POCs routinely fake the hard
-  20% (auth, scale, messy real data, edge cases, integration with legacy systems) to
-  make the easy 80% look magical. Actively hunt for this gap and call it out.
+- **Filter everything through what the client would actually perceive — not what you
+  know from reading the code.** The client never opens this repo. They watch a demo,
+  hear it narrated, and read a deck. A point only belongs in this critique if it
+  would surface through one of: (a) something shown on screen or said out loud
+  during the demo, (b) a claim in the deck/materials the demo can't actually back up,
+  (c) an obvious failure mode if the client interacts with it themselves (uploads
+  their own photo, asks their own question, pushes on a number), or (d) a legal,
+  trust, or brand exposure (real names, real logos, fabricated figures attached to
+  either, a public URL). If a point is really just "I know this is implemented as a
+  shortcut/mock/stub" with no client-visible consequence, cut it — that observation
+  belongs to the builder, not the critique.
+- **Don't relitigate that this is a POC.** Synthetic or public data and stubbed
+  integrations are the default state of a presales POC before the client has shared
+  real data or system access — that is the format, not a finding. Never lead with
+  "this data is synthetic" or "this isn't real ML" as if it were a discovery. Only
+  raise a data- or stub-related point when the *specific* assumption baked into it
+  (a threshold, a mapping, a weighting, a hardcoded rate, a join key) would produce a
+  misleading number or a broken promise once real data replaces it, or when the
+  substitution itself is what creates the client-visible risk (e.g. real brand names
+  or store addresses paired with fabricated figures). Lead every point with the
+  client-visible consequence; the code citation is supporting evidence, not the
+  headline.
+- **Distinguish "demo trick that will bite in the room" from "implementation detail
+  nobody will ever see."** POCs routinely fake the hard 20% (auth, scale, messy real
+  data, edge cases, legacy integration) to make the easy 80% look magical — that's
+  normal and fine on its own. It only becomes a finding when the fakery is load-
+  bearing for a claim the client will test: something promised in the materials that
+  the live demo can't deliver, or a mechanism the client would reasonably prod at
+  (their own data, their own question, their own photo) and get an answer that falls
+  apart.
 
 ## Process
 
@@ -45,7 +72,10 @@ what this skill exists to surface, not paper over.
    entry points, skim the main flows, and identify what the demo actually *does*
    when someone clicks through it. Note what's real (working code against real
    logic) vs. simulated (hardcoded responses, seeded/fake data, stubbed
-   integrations, happy-path-only flows).
+   integrations, happy-path-only flows) — but treat this only as bookkeeping for
+   step 4, not as something to report on its own. The question that matters is what
+   the client would see, hear, or be told, not what you know from having read the
+   source.
 
 2. **Reconstruct the implicit value pitch.** Nobody wrote a value-prop doc for this
    POC — infer it from the code itself: what problem does this appear to solve, for
@@ -64,8 +94,11 @@ what this skill exists to surface, not paper over.
    - **Value & ROI**: What's the actual mechanism by which this saves money, time,
      or risk? Is the baseline it's improving on real or a strawman? Who signs off
      on that number being true?
-   - **Demo vs. reality gap**: What's mocked, hardcoded, or happy-path-only that
-     would break against the client's real data, scale, or systems?
+   - **Demo vs. reality gap**: Where does something promised in the deck/materials
+     go undelivered in the actual demo, or where would the client's own test of it
+     (their data, their question, their photo) produce a result that falls apart —
+     not "this is mocked" in general, but the specific moment in the room where the
+     gap becomes visible to them?
    - **Buyer politics & adoption**: Who at the client benefits from this, and who
      might quietly be threatened or inconvenienced by it (and therefore resist it
      after the sale)?
