@@ -1,0 +1,8 @@
+{
+  "name": "value-critique",
+  "description": "Pressure-tests a presales POC's implicit value pitch and fires back skeptical, industry-aware questions before a client demo.",
+  "version": "1.0.0",
+  "author": {
+    "name": "DataArt Presales"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "poc-eval-skills",
+  "description": "Presales team skills for pressure-testing and evaluating client POCs.",
+  "owner": {
+    "name": "DataArt Presales"
+  },
+  "plugins": [
+    {
+      "name": "value-critique",
+      "description": "Pressure-tests a presales POC's implicit value pitch and fires back skeptical, industry-aware questions before a client demo.",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/JEDI455/POC_eval",
+        "path": "plugins/value-critique"
+      }
+    }
+  ]
+}
